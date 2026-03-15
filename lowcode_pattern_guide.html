@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low-Code Integration Pattern Guide — Den Haag</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#fff;--bg2:#f5f4f0;--bg3:#f0eeea;--t1:#1a1a18;--t2:#5f5e5a;--t3:#888780;--border:rgba(0,0,0,0.12);--r:8px;--rl:12px;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg3);color:var(--t1);padding:2rem;}
+.wrap{max-width:960px;margin:0 auto;background:var(--bg);border-radius:var(--rl);padding:2rem;border:0.5px solid var(--border);}
+.top{border-bottom:0.5px solid var(--border);padding-bottom:0.8rem;margin-bottom:1.2rem;}
+.top-sup{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);}
+.top-main{font-size:18px;font-weight:500;margin-top:3px;}
+.top-sub{font-size:12px;color:var(--t2);margin-top:4px;}
+.tabs{display:flex;gap:6px;margin-bottom:1.2rem;flex-wrap:wrap;}
+.tab{font-size:12px;padding:5px 14px;border-radius:6px;border:0.5px solid rgba(0,0,0,0.2);background:transparent;cursor:pointer;color:var(--t2);font-family:'IBM Plex Sans',sans-serif;}
+.tab.active{background:#E6F1FB;color:#0C447C;border-color:#85B7EB;}
+.view-panel{display:none;}.view-panel.active{display:block;}
+.pattern-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:1rem;padding:14px 16px;border-radius:10px;border:0.5px solid var(--border);}
+.pattern-icon{font-size:28px;flex-shrink:0;}
+.pattern-title{font-size:15px;font-weight:500;}
+.pattern-tagline{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.5;}
+.badge-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.badge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500;}
+.b-green{background:#EAF3DE;color:#3B6D11;}
+.b-amber{background:#FAEEDA;color:#854F0B;}
+.b-blue{background:#E6F1FB;color:#0C447C;}
+.b-purple{background:#EEEDFE;color:#3C3489;}
+.b-red{background:#FCEBEB;color:#A32D2D;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem;}
+.card{background:var(--bg2);border-radius:8px;padding:12px 14px;}
+.card-title{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--t3);margin-bottom:8px;}
+.card-body{font-size:12px;color:var(--t2);line-height:1.7;}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.node{border-radius:6px;padding:5px 10px;font-size:11px;font-weight:500;text-align:center;}
+.arr{color:var(--t3);font-size:12px;}
+.n-green{background:#EAF3DE;color:#27500A;border:0.5px solid #97C459;}
+.n-blue{background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB;}
+.n-purple{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC;}
+.n-teal{background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5;}
+.n-amber{background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27;}
+.n-gray{background:#F1EFE8;color:#444441;border:0.5px solid #B4B2A9;}
+.when-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;}
+.when-table th{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.07em;color:var(--t3);padding:6px 10px;border-bottom:0.5px solid var(--border);text-align:left;}
+.when-table td{padding:8px 10px;border-bottom:0.5px solid var(--border);vertical-align:top;color:var(--t2);line-height:1.5;}
+.when-table tr:last-child td{border-bottom:none;}
+.yes{color:#3B6D11;font-weight:500;}.no{color:#A32D2D;}
+.section-note{font-size:11px;color:var(--t3);padding:8px 12px;border-left:2px solid var(--border);line-height:1.6;margin-top:0.8rem;}
+.decision-tree{margin:10px 0;}
+.dt-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:12px;}
+.dt-row:last-child{border-bottom:none;}
+.dt-q{flex:1;color:var(--t2);}
+.dt-a{font-weight:500;padding:2px 8px;border-radius:4px;font-size:11px;}
+.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;}
+.comp-card{border-radius:8px;padding:12px;border:0.5px solid var(--border);}
+.comp-title{font-size:13px;font-weight:500;margin-bottom:6px;}
+.comp-body{font-size:11px;color:var(--t2);line-height:1.7;}
+.comp-footer{margin-top:8px;font-size:10px;padding:3px 8px;border-radius:4px;display:inline-block;font-weight:500;}
+@media(max-width:700px){.two-col{grid-template-columns:1fr;}.comparison-grid{grid-template-columns:1fr;}body{padding:1rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div class="top-sup">Project 3 · Low-Code Integration Pattern Guide</div>
+  <div class="top-main">When to use REST, Pub/Sub &amp; Data Virtualization</div>
+  <div class="top-sub">Hybrid landscape · Mendix &amp; OutSystems · Integration Architect perspective</div>
+</div>
+<div class="tabs">
+  <button class="tab active" onclick="switchView('rest',this)">REST API</button>
+  <button class="tab" onclick="switchView('pubsub',this)">Pub/Sub</button>
+  <button class="tab" onclick="switchView('datavirt',this)">Data Virtualization</button>
+  <button class="tab" onclick="switchView('decision',this)">Decision guide</button>
+  <button class="tab" onclick="switchView('compare',this)">Side-by-side</button>
+</div>
+
+<div class="view-panel active" id="view-rest">
+  <div class="pattern-header">
+    <div class="pattern-icon">⚡</div>
+    <div>
+      <div class="pattern-title">REST API — Synchronous Request/Response</div>
+      <div class="pattern-tagline">The citizen clicks "Submit". The Mendix portal calls the API Gateway. The response comes back in milliseconds. The user sees confirmation. That's REST.</div>
+      <div class="badge-row">
+        <span class="badge b-green">Real-time</span>
+        <span class="badge b-blue">Synchronous</span>
+        <span class="badge b-purple">Mendix REST Publisher</span>
+        <span class="badge b-purple">OutSystems REST API</span>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">How it works</div>
+      <div class="flow"><div class="node n-green">Mendix portal</div><span class="arr">→</span><div class="node n-blue">API Gateway</div><span class="arr">→</span><div class="node n-teal">BRP service</div><span class="arr">→</span><div class="node n-blue">API Gateway</div><span class="arr">→</span><div class="node n-green">Response</div></div>
+      <div class="card-body">Caller waits for response. Both sides must be available at the same time. The API Gateway handles auth, rate limiting, and routing between Mendix and the backend.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Use REST when</div>
+      <div class="card-body">✓ User needs an immediate answer<br>✓ Data must be fresh at time of request<br>✓ Simple CRUD operations<br>✓ Citizen-facing Mendix/OutSystems forms<br>✗ Not for heavy batch processing<br>✗ Not when source system is often offline</div>
+    </div>
+  </div>
+  <table class="when-table">
+    <thead><tr><th>Scenario</th><th>Platform</th><th>Use REST?</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Parking permit form submission</td><td>Mendix</td><td class="yes">✓ Yes</td><td>Citizen waits for confirmation number</td></tr>
+      <tr><td>BRP identity lookup at login</td><td>OutSystems</td><td class="yes">✓ Yes</td><td>Real-time validation required</td></tr>
+      <tr><td>DigiD authentication</td><td>Both</td><td class="yes">✓ Yes</td><td>Synchronous SSO flow</td></tr>
+      <tr><td>Nightly permit report generation</td><td>Legacy</td><td class="no">✗ No</td><td>Use batch/scheduled job instead</td></tr>
+      <tr><td>Notify backoffice of new application</td><td>Mendix</td><td class="no">✗ No</td><td>Use Pub/Sub — fire and forget</td></tr>
+    </tbody>
+  </table>
+  <div class="section-note">Architect's note: In a Mendix/OutSystems hybrid, REST is the default integration pattern. The Mendix REST Publisher module and OutSystems REST API Exposure both generate OpenAPI-compliant endpoints. The Integration Architect defines the contract — the low-code developers implement it.</div>
+</div>
+
+<div class="view-panel" id="view-pubsub">
+  <div class="pattern-header">
+    <div class="pattern-icon">📨</div>
+    <div>
+      <div class="pattern-title">Pub/Sub — Asynchronous Message Queue</div>
+      <div class="pattern-tagline">The Mendix portal publishes "new application submitted". It doesn't wait. The backoffice system, the audit logger, and the email service all pick it up independently. That's Pub/Sub.</div>
+      <div class="badge-row">
+        <span class="badge b-amber">Asynchronous</span>
+        <span class="badge b-blue">Decoupled</span>
+        <span class="badge b-green">Resilient</span>
+        <span class="badge b-purple">Event-driven</span>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">How it works</div>
+      <div class="flow"><div class="node n-green">Mendix app</div><span class="arr">→</span><div class="node n-amber">Message broker</div><span class="arr">→</span><div class="node n-teal">Subscriber 1</div></div>
+      <div class="flow" style="margin-top:4px;"><div style="width:80px;"></div><span class="arr" style="margin-left:4px;">→</span><div class="node n-blue">Subscriber 2</div></div>
+      <div class="flow" style="margin-top:4px;"><div style="width:80px;"></div><span class="arr" style="margin-left:4px;">→</span><div class="node n-purple">Subscriber 3</div></div>
+      <div class="card-body" style="margin-top:8px;">Publisher fires and forgets. Broker (e.g. Azure Service Bus) holds the message. Each subscriber processes independently. If a subscriber is down, the message waits.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Use Pub/Sub when</div>
+      <div class="card-body">✓ Multiple systems need same event<br>✓ Caller doesn't need immediate response<br>✓ Source system can't wait for slow consumers<br>✓ You need guaranteed delivery<br>✓ Audit logging, notifications, sync jobs<br>✗ Not for real-time user-facing responses<br>✗ Not when strict order matters</div>
+    </div>
+  </div>
+  <table class="when-table">
+    <thead><tr><th>Scenario</th><th>Platform</th><th>Use Pub/Sub?</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>New permit application submitted</td><td>Mendix</td><td class="yes">✓ Yes</td><td>Notify backoffice + audit log + email simultaneously</td></tr>
+      <tr><td>Permit status changed to approved</td><td>OutSystems</td><td class="yes">✓ Yes</td><td>Trigger citizen notification + legacy DB update</td></tr>
+      <tr><td>ESB decommission event routing</td><td>Legacy→Cloud</td><td class="yes">✓ Yes</td><td>Replace ESB point-to-point with topic-based routing</td></tr>
+      <tr><td>Citizen requests permit status</td><td>Mendix</td><td class="no">✗ No</td><td>Needs real-time answer — use REST</td></tr>
+      <tr><td>DigiD login validation</td><td>Both</td><td class="no">✗ No</td><td>Synchronous — user is waiting</td></tr>
+    </tbody>
+  </table>
+  <div class="section-note">Architect's note: Pub/Sub is your ESB replacement strategy. Moving to a message broker with topic-based subscriptions is the architectural shift this programme needs. Mendix supports Azure Service Bus natively via the ServiceBus connector module.</div>
+</div>
+
+<div class="view-panel" id="view-datavirt">
+  <div class="pattern-header">
+    <div class="pattern-icon">🔍</div>
+    <div>
+      <div class="pattern-title">Data Virtualization — Unified Data Layer</div>
+      <div class="pattern-tagline">The backoffice dashboard shows permit data from Mendix, citizen data from BRP, and payment data from the legacy system — all in one view. Nobody moved the data. That's Data Virtualization.</div>
+      <div class="badge-row">
+        <span class="badge b-blue">Read-only queries</span>
+        <span class="badge b-green">No data movement</span>
+        <span class="badge b-amber">Hybrid landscape</span>
+        <span class="badge b-purple">Reporting &amp; analytics</span>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">How it works</div>
+      <div class="flow"><div class="node n-blue">Virtual layer</div><span class="arr">→</span><div class="node n-green">Mendix DB</div></div>
+      <div class="flow" style="margin-top:4px;"><div style="width:80px;"></div><span class="arr" style="margin-left:4px;">→</span><div class="node n-teal">BRP API</div></div>
+      <div class="flow" style="margin-top:4px;"><div style="width:80px;"></div><span class="arr" style="margin-left:4px;">→</span><div class="node n-gray">Legacy DB</div></div>
+      <div class="card-body" style="margin-top:8px;">A virtualization layer presents a unified API. Data stays in source systems. No ETL, no duplication. Our n8n steering dashboard is a lightweight implementation of this pattern.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Use Data Virtualization when</div>
+      <div class="card-body">✓ Reporting across multiple source systems<br>✓ Data must stay in source (GDPR)<br>✓ No budget/time for full data migration<br>✓ Steering dashboards<br>✓ Legacy system can't be touched<br>✗ Not for write operations<br>✗ Not when low latency is critical</div>
+    </div>
+  </div>
+  <table class="when-table">
+    <thead><tr><th>Scenario</th><th>Sources</th><th>Use DV?</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>IT Lead steering dashboard</td><td>Mendix + OutSystems + Legacy</td><td class="yes">✓ Yes</td><td>Read-only view across all vendors</td></tr>
+      <tr><td>Compliance reporting</td><td>Multiple systems</td><td class="yes">✓ Yes</td><td>Aggregate without moving sensitive data</td></tr>
+      <tr><td>Permit history view for citizen</td><td>Mendix + Legacy</td><td class="yes">✓ Yes</td><td>Legacy data stays in place during migration</td></tr>
+      <tr><td>Submit new permit application</td><td>Mendix</td><td class="no">✗ No</td><td>Write operation — use REST</td></tr>
+      <tr><td>Real-time fraud detection</td><td>Any</td><td class="no">✗ No</td><td>Latency too high — use streaming instead</td></tr>
+    </tbody>
+  </table>
+  <div class="section-note">Architect's note: Our n8n steering dashboard is a lightweight implementation of data virtualization — it aggregates KPI data from multiple simulated sources without moving or storing anything. In production, the API Gateway acts as the virtual layer.</div>
+</div>
+
+<div class="view-panel" id="view-decision">
+  <div class="card-title" style="margin-bottom:12px;">Decision guide — which pattern to use?</div>
+  <div class="decision-tree">
+    <div class="dt-row"><span class="dt-q">Does the user need an immediate response on screen?</span><span class="dt-a b-blue badge">→ REST</span></div>
+    <div class="dt-row"><span class="dt-q">Does the same event need to reach multiple systems?</span><span class="dt-a b-amber badge">→ Pub/Sub</span></div>
+    <div class="dt-row"><span class="dt-q">Is this a write/update operation?</span><span class="dt-a b-blue badge">→ REST</span></div>
+    <div class="dt-row"><span class="dt-q">Is this read-only across multiple source systems?</span><span class="dt-a b-green badge">→ Data Virtualization</span></div>
+    <div class="dt-row"><span class="dt-q">Can the source system be temporarily unavailable?</span><span class="dt-a b-amber badge">→ Pub/Sub</span></div>
+    <div class="dt-row"><span class="dt-q">Is this a notification, audit log, or background sync?</span><span class="dt-a b-amber badge">→ Pub/Sub</span></div>
+    <div class="dt-row"><span class="dt-q">Does data need to stay in the source system (GDPR)?</span><span class="dt-a b-green badge">→ Data Virtualization</span></div>
+    <div class="dt-row"><span class="dt-q">Is Mendix or OutSystems the frontend calling a backend?</span><span class="dt-a b-blue badge">→ REST</span></div>
+    <div class="dt-row"><span class="dt-q">Are you replacing ESB point-to-point routing?</span><span class="dt-a b-amber badge">→ Pub/Sub</span></div>
+    <div class="dt-row"><span class="dt-q">Is this a steering report or analytics dashboard?</span><span class="dt-a b-green badge">→ Data Virtualization</span></div>
+  </div>
+  <div class="section-note">The Integration Architect's job is not to choose the technology — it's to define which pattern applies and why, then let the development teams implement it.</div>
+</div>
+
+<div class="view-panel" id="view-compare">
+  <div class="comparison-grid">
+    <div class="comp-card" style="border-color:#85B7EB;">
+      <div class="comp-title" style="color:#0C447C;">REST API</div>
+      <div class="comp-body"><b>Timing:</b> Synchronous<br><b>Response:</b> Immediate<br><b>Coupling:</b> Tight<br><b>Use for:</b> Forms, lookups, CRUD<br><b>Mendix:</b> REST Publisher module<br><b>OutSystems:</b> REST API Exposure<br><b>Gov example:</b> DigiD login, BRP lookup, permit submit</div>
+      <span class="comp-footer b-blue badge">Default pattern</span>
+    </div>
+    <div class="comp-card" style="border-color:#EF9F27;">
+      <div class="comp-title" style="color:#633806;">Pub/Sub</div>
+      <div class="comp-body"><b>Timing:</b> Asynchronous<br><b>Response:</b> Fire and forget<br><b>Coupling:</b> Loose (broker buffers)<br><b>Use for:</b> Events, notifications, sync<br><b>Mendix:</b> ServiceBus connector<br><b>OutSystems:</b> BPT / external broker<br><b>Gov example:</b> Permit approved → notify + audit</div>
+      <span class="comp-footer b-amber badge">ESB replacement</span>
+    </div>
+    <div class="comp-card" style="border-color:#97C459;">
+      <div class="comp-title" style="color:#27500A;">Data Virtualization</div>
+      <div class="comp-body"><b>Timing:</b> On-demand query<br><b>Response:</b> Aggregated read<br><b>Coupling:</b> Loose (read-only)<br><b>Use for:</b> Reporting, dashboards<br><b>Mendix:</b> OData / REST consumer<br><b>OutSystems:</b> Aggregates / REST<br><b>Gov example:</b> Steering dashboard, compliance reports</div>
+      <span class="comp-footer b-green badge">Reporting layer</span>
+    </div>
+  </div>
+  <div class="section-note">In the Den Haag programme all three patterns are active simultaneously: REST for citizen-facing interactions, Pub/Sub for event routing as the ESB is decommissioned, and Data Virtualization for the IT Lead steering dashboard.</div>
+</div>
+</div>
+<script>
+function switchView(v,btn){document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');btn.classList.add('active');}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArchiMate NORA — Parking Permit · Den Haag</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--bg:#fff;--bg2:#f5f4f0;--bg3:#f0eeea;--t1:#1a1a18;--t2:#5f5e5a;--t3:#888780;--border:rgba(0,0,0,0.12);--r:8px;--rl:12px;}
+  body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg3);color:var(--t1);padding:2rem;}
+  .wrap{max-width:960px;margin:0 auto;background:var(--bg);border-radius:var(--rl);padding:2rem;border:0.5px solid var(--border);}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.2rem;border-bottom:0.5px solid var(--border);padding-bottom:0.8rem;}
+  .top-title{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);}
+  .top-main{font-size:18px;font-weight:500;margin-top:3px;}
+  .tabs{display:flex;gap:6px;}
+  .tab{font-size:12px;padding:5px 14px;border-radius:6px;border:0.5px solid rgba(0,0,0,0.2);background:transparent;cursor:pointer;color:var(--t2);font-family:'IBM Plex Sans',sans-serif;}
+  .tab.active{background:#E6F1FB;color:#0C447C;border-color:#85B7EB;}
+  .diagram{display:grid;grid-template-columns:90px 1fr;gap:0;}
+  .layer-labels{display:flex;flex-direction:column;}
+  .layer-label{display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:10px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;border-right:2px solid var(--border);}
+  .layer-content{display:flex;flex-direction:column;gap:6px;padding-left:12px;}
+  .layer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:52px;}
+  .node{border-radius:7px;padding:8px 12px;font-size:12px;font-weight:500;line-height:1.3;min-width:110px;text-align:center;}
+  .node-sub{font-size:10px;font-weight:400;margin-top:2px;display:block;}
+  .connector{color:var(--t3);font-size:13px;padding:0 2px;}
+  .n-purple{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC;}
+  .n-blue{background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB;}
+  .n-teal{background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5;}
+  .n-gray{background:#F1EFE8;color:#444441;border:0.5px solid #B4B2A9;}
+  .n-amber{background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27;}
+  .n-green{background:#EAF3DE;color:#27500A;border:0.5px solid #97C459;}
+  .n-red{background:#FCEBEB;color:#791F1F;border:0.5px solid #F09595;}
+  .diff-badge{font-size:10px;padding:1px 6px;border-radius:4px;margin-left:4px;font-weight:500;}
+  .new-badge{background:#EAF3DE;color:#3B6D11;}
+  .removed-badge{background:#FCEBEB;color:#A32D2D;text-decoration:line-through;}
+  .changed-badge{background:#FAEEDA;color:#854F0B;}
+  .section-note{font-size:11px;color:var(--t3);margin-top:0.8rem;padding:8px 12px;border-left:2px solid var(--border);line-height:1.6;}
+  .legend{display:flex;gap:16px;margin-top:1rem;font-size:11px;color:var(--t2);flex-wrap:wrap;}
+  .legend span{display:flex;align-items:center;gap:5px;}
+  .legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block;}
+  .view-panel{display:none;}.view-panel.active{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="top-title">ArchiMate · NORA Reference Architecture</div>
+      <div class="top-main">Parking Permit Service · Gemeente Den Haag</div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchView('current',this)">Current state</button>
+      <button class="tab" onclick="switchView('future',this)">Future state</button>
+      <button class="tab" onclick="switchView('delta',this)">Delta view</button>
+    </div>
+  </div>
+  <div class="view-panel active" id="view-current">
+    <div class="diagram">
+      <div class="layer-labels">
+        <div class="layer-label" style="min-height:52px;color:#534AB7;border-color:#AFA9EC;">Strategy</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#0C447C;border-color:#85B7EB;">Business</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#085041;border-color:#5DCAA5;">Information</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#633806;border-color:#EF9F27;">Application</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#444441;border-color:#B4B2A9;">Infrastructure</div>
+      </div>
+      <div class="layer-content">
+        <div class="layer-row"><div class="node n-purple">Digital Services Act<span class="node-sub">NL Gov mandate</span></div><span class="connector">→</span><div class="node n-purple">Reduce manual processing<span class="node-sub">Strategic goal</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-blue">Citizen submits form<span class="node-sub">Paper / email</span></div><span class="connector">→</span><div class="node n-blue">Manual review<span class="node-sub">Backoffice staff</span></div><span class="connector">→</span><div class="node n-blue">Permit issued<span class="node-sub">Post / email</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-teal">Citizen data<span class="node-sub">Unstructured</span></div><span class="connector">→</span><div class="node n-teal">BRP lookup<span class="node-sub">Manual query</span></div><span class="connector">→</span><div class="node n-teal">Permit record<span class="node-sub">Excel / paper</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-amber">Email client<span class="node-sub">Outlook</span></div><span class="connector">→</span><div class="node n-red">No integration<span class="node-sub">Manual handoff</span></div><span class="connector">→</span><div class="node n-amber">Legacy DB<span class="node-sub">MS Access</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-gray">On-premise servers<span class="node-sub">Gemeente datacenter</span></div><span class="connector">→</span><div class="node n-gray">VPN only<span class="node-sub">No public API</span></div></div>
+      </div>
+    </div>
+    <div class="section-note">Current state: fully manual process. No digital integration between citizen touchpoint and backoffice systems. BRP validation done by hand. Average processing time: 8–12 working days.</div>
+  </div>
+  <div class="view-panel" id="view-future">
+    <div class="diagram">
+      <div class="layer-labels">
+        <div class="layer-label" style="min-height:52px;color:#534AB7;border-color:#AFA9EC;">Strategy</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#0C447C;border-color:#85B7EB;">Business</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#085041;border-color:#5DCAA5;">Information</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#633806;border-color:#EF9F27;">Application</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#444441;border-color:#B4B2A9;">Infrastructure</div>
+      </div>
+      <div class="layer-content">
+        <div class="layer-row"><div class="node n-purple">Digital Services Act<span class="node-sub">NL Gov mandate</span></div><span class="connector">→</span><div class="node n-purple">Same-day digital permit<span class="node-sub">Strategic goal</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-blue">Citizen submits online<span class="node-sub">DigiD authenticated</span></div><span class="connector">→</span><div class="node n-blue">Automated validation<span class="node-sub">Rules engine</span></div><span class="connector">→</span><div class="node n-blue">Permit issued digitally<span class="node-sub">Same day</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-teal">Citizen data<span class="node-sub">Structured JSON</span></div><span class="connector">→</span><div class="node n-teal">BRP REST API<span class="node-sub">Auto lookup</span></div><span class="connector">→</span><div class="node n-teal">Permit record<span class="node-sub">Central register</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-green">Mendix frontend<span class="node-sub">Low-code citizen portal</span></div><span class="connector">→</span><div class="node n-blue">API Gateway<span class="node-sub">Auth · Route · Log</span></div><span class="connector">→</span><div class="node n-teal">Backend services<span class="node-sub">BRP · Permit DB</span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-gray">Gemeente cloud<span class="node-sub">Azure / GovCloud</span></div><span class="connector">→</span><div class="node n-green">Public REST API<span class="node-sub">Secure · Versioned</span></div><span class="connector">→</span><div class="node n-gray">DigiD SSO<span class="node-sub">PKI-overheid</span></div></div>
+      </div>
+    </div>
+    <div class="section-note">Future state: fully automated end-to-end. Mendix citizen portal authenticates via DigiD, submits structured data through the API Gateway, triggers automatic BRP validation, and issues the permit within minutes. Target: &lt;1 working day.</div>
+  </div>
+  <div class="view-panel" id="view-delta">
+    <div class="diagram">
+      <div class="layer-labels">
+        <div class="layer-label" style="min-height:52px;color:#534AB7;border-color:#AFA9EC;">Strategy</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#0C447C;border-color:#85B7EB;">Business</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#085041;border-color:#5DCAA5;">Information</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#633806;border-color:#EF9F27;">Application</div>
+        <div style="height:6px;"></div>
+        <div class="layer-label" style="min-height:52px;color:#444441;border-color:#B4B2A9;">Infrastructure</div>
+      </div>
+      <div class="layer-content">
+        <div class="layer-row"><div class="node n-purple">Digital Services Act<span class="node-sub">unchanged</span></div><span class="connector">→</span><div class="node n-purple">Goal updated<span class="node-sub"><span class="diff-badge changed-badge">same-day permit</span></span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-blue">Online submission<span class="node-sub"><span class="diff-badge new-badge">new</span></span></div><span class="connector">→</span><div class="node n-blue">Rules engine<span class="node-sub"><span class="diff-badge new-badge">replaces manual</span></span></div><span class="connector">→</span><div class="node n-blue">Digital permit<span class="node-sub"><span class="diff-badge changed-badge">same day</span></span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-teal">Structured JSON<span class="node-sub"><span class="diff-badge changed-badge">was unstructured</span></span></div><span class="connector">→</span><div class="node n-teal">BRP REST API<span class="node-sub"><span class="diff-badge new-badge">automated</span></span></div><span class="connector">→</span><div class="node n-teal">Central register<span class="node-sub"><span class="diff-badge changed-badge">was Excel</span></span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-green">Mendix portal<span class="node-sub"><span class="diff-badge new-badge">new</span></span></div><span class="connector">→</span><div class="node n-blue">API Gateway<span class="node-sub"><span class="diff-badge new-badge">new</span></span></div><span class="connector">→</span><div class="node n-red">Legacy DB removed<span class="node-sub"><span class="diff-badge removed-badge">MS Access</span></span></div></div>
+        <div style="height:6px;"></div>
+        <div class="layer-row"><div class="node n-gray">GovCloud<span class="node-sub"><span class="diff-badge changed-badge">was on-prem</span></span></div><span class="connector">→</span><div class="node n-green">Public REST API<span class="node-sub"><span class="diff-badge new-badge">new</span></span></div><span class="connector">→</span><div class="node n-gray">DigiD SSO<span class="node-sub"><span class="diff-badge new-badge">new</span></span></div></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#EAF3DE;border:0.5px solid #97C459;"></span>New</span>
+      <span><span class="legend-dot" style="background:#FAEEDA;border:0.5px solid #EF9F27;"></span>Changed</span>
+      <span><span class="legend-dot" style="background:#FCEBEB;border:0.5px solid #F09595;"></span>Removed</span>
+    </div>
+    <div class="section-note">Delta: 4 new components (Mendix portal, API Gateway, BRP REST API, DigiD SSO). 1 removed (MS Access). 3 changed (goal, data format, infrastructure). Key principle: decouple citizen touchpoint from backend via API Gateway — platform swap requires zero frontend changes.</div>
+  </div>
+</div>
+<script>
+function switchView(v,btn){
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

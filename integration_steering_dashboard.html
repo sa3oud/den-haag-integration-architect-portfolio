@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integration Steering Dashboard Live — Den Haag</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#fff;--bg2:#f5f4f0;--bg3:#f0eeea;--t1:#1a1a18;--t2:#5f5e5a;--t3:#888780;--border:rgba(0,0,0,0.12);--r:8px;--rl:12px;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg3);color:var(--t1);padding:2rem;}
+.dash{max-width:980px;margin:0 auto;background:var(--bg);border-radius:var(--rl);padding:2rem;border:0.5px solid var(--border);}
+.header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.5rem;border-bottom:0.5px solid var(--border);padding-bottom:1rem;}
+.header-sup{font-size:12px;font-weight:500;color:var(--t3);letter-spacing:0.08em;text-transform:uppercase;}
+.header-main{font-size:20px;font-weight:500;margin-top:4px;}
+.header-meta{text-align:right;font-size:12px;color:var(--t3);font-family:'IBM Plex Mono',monospace;line-height:1.8;}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#639922;margin-right:5px;animation:pulse 2s infinite;}
+.spike-banner{display:none;background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--r);padding:10px 16px;margin-bottom:1rem;font-size:13px;color:#A32D2D;font-weight:500;}
+.spike-banner.visible{display:block;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.section-label{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;margin-top:1.5rem;}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.kpi-card{background:var(--bg2);border-radius:var(--r);padding:14px 16px;transition:background 0.4s;}
+.kpi-card.alert{background:#FCEBEB;}.kpi-card.warn{background:#FAEEDA;}
+.kpi-label{font-size:11px;color:var(--t3);margin-bottom:6px;}
+.kpi-value{font-size:24px;font-weight:500;font-family:'IBM Plex Mono',monospace;}
+.kpi-bar{height:3px;border-radius:2px;margin-top:8px;background:#e0ddd6;}
+.kpi-fill{height:100%;border-radius:2px;transition:width 1s ease,background 0.4s;}
+.kpi-delta{font-size:11px;margin-top:5px;}
+.up{color:#3B6D11;}.down{color:#A32D2D;}.neutral{color:var(--t3);}
+table.vendor{width:100%;border-collapse:collapse;font-size:13px;}
+table.vendor th{font-size:11px;font-weight:500;color:var(--t3);text-align:left;padding:6px 10px;border-bottom:0.5px solid var(--border);}
+table.vendor td{padding:10px;border-bottom:0.5px solid var(--border);vertical-align:middle;}
+table.vendor tr:last-child td{border-bottom:none;}
+.progress-wrap{background:#e8e6e0;border-radius:3px;height:6px;width:100%;}
+.progress-bar{height:6px;border-radius:3px;transition:width 1s ease,background 0.4s;}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500;}
+.badge-ok{background:#EAF3DE;color:#3B6D11;}.badge-warn{background:#FAEEDA;color:#854F0B;}.badge-risk{background:#FCEBEB;color:#A32D2D;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--rl);padding:1rem 1.25rem;}
+.heat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+.heat-cell{border-radius:5px;padding:8px 6px;font-size:11px;text-align:center;line-height:1.3;}
+.heat-score{font-size:15px;font-weight:500;font-family:'IBM Plex Mono',monospace;display:block;}
+.h-low{background:#EAF3DE;color:#3B6D11;}.h-med{background:#FAEEDA;color:#854F0B;}.h-high{background:#FCEBEB;color:#A32D2D;}
+.legend{display:flex;gap:14px;margin-top:12px;font-size:11px;}
+.legend span{display:flex;align-items:center;gap:5px;}
+.legend-dot{width:8px;height:8px;border-radius:2px;display:inline-block;}
+.align-list{list-style:none;}
+.align-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border);font-size:13px;}
+.align-item:last-child{border-bottom:none;}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:background 0.4s;}
+.dot-ok{background:#639922;}.dot-warn{background:#BA7517;}.dot-risk{background:#E24B4A;}
+.align-name{flex:1;}.align-status{font-size:11px;color:var(--t2);}
+.chart-wrap{position:relative;width:100%;height:200px;margin-top:8px;}
+.chart-legend{display:flex;gap:16px;font-size:12px;color:var(--t2);margin-bottom:8px;}
+.chart-legend span{display:flex;align-items:center;gap:5px;}
+.chart-legend-dot{width:10px;height:10px;border-radius:2px;display:inline-block;}
+.fetch-status{font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--t3);margin-top:1.5rem;text-align:right;}
+.fetch-status.error{color:#A32D2D;}
+@media(max-width:700px){.kpi-grid{grid-template-columns:1fr 1fr;}.two-col{grid-template-columns:1fr;}body{padding:1rem;}}
+</style>
+</head>
+<body>
+<div class="dash">
+<div class="header">
+<div><div class="header-sup">Integration Programme · Steering Dashboard</div><div class="header-main">Municipality Digital Services · Den Haag</div></div>
+<div class="header-meta"><span class="live-dot"></span>Live · polling every 5s<br>Sprint W12 · Q1 Stuurgroep Review<br><span id="last-updated">—</span></div>
+</div>
+<div class="spike-banner" id="spike-banner">⚠ Anomaly detected — latency spike or uptime degradation. Escalation recommended.</div>
+<div class="section-label">Integration Health KPIs</div>
+<div class="kpi-grid">
+<div class="kpi-card" id="card-uptime"><div class="kpi-label">API uptime</div><div class="kpi-value" id="kpi-uptime">—</div><div class="kpi-bar"><div class="kpi-fill" id="bar-uptime" style="width:0%"></div></div><div class="kpi-delta" id="delta-uptime">loading…</div></div>
+<div class="kpi-card" id="card-latency"><div class="kpi-label">Avg. sync latency</div><div class="kpi-value" id="kpi-latency">—</div><div class="kpi-bar"><div class="kpi-fill" id="bar-latency" style="width:0%"></div></div><div class="kpi-delta" id="delta-latency">loading…</div></div>
+<div class="kpi-card" id="card-compliance"><div class="kpi-label">Security compliance</div><div class="kpi-value" id="kpi-compliance">—</div><div class="kpi-bar"><div class="kpi-fill" id="bar-compliance" style="width:0%"></div></div><div class="kpi-delta neutral">— 5 controls pending</div></div>
+<div class="kpi-card" id="card-issues"><div class="kpi-label">Open integration issues</div><div class="kpi-value" id="kpi-issues">—</div><div class="kpi-bar"><div class="kpi-fill" id="bar-issues" style="width:0%"></div></div><div class="kpi-delta" id="delta-issues">loading…</div></div>
+</div>
+<div class="section-label">Vendor &amp; Team Progress vs Milestones</div>
+<div class="card" style="padding:0;"><table class="vendor"><thead><tr><th style="padding-left:16px;">Vendor / Team</th><th>Platform</th><th>Milestone</th><th style="width:140px;">Progress</th><th>Due</th><th style="padding-right:16px;">Status</th></tr></thead><tbody id="vendor-tbody"></tbody></table></div>
+<div class="two-col" style="margin-top:0;">
+<div><div class="section-label">Risk heatmap</div><div class="card"><div class="heat-grid">
+<div class="heat-cell h-high"><span class="heat-score">H</span>DigiD delay</div>
+<div class="heat-cell h-high"><span class="heat-score">H</span>Tech debt ESB</div>
+<div class="heat-cell h-med"><span class="heat-score">M</span>Latency spike</div>
+<div class="heat-cell h-med"><span class="heat-score">M</span>BRP access gap</div>
+<div class="heat-cell h-low"><span class="heat-score">L</span>Doc coverage</div>
+<div class="heat-cell h-med"><span class="heat-score">M</span>Vendor B scope</div>
+<div class="heat-cell h-low"><span class="heat-score">L</span>Test env parity</div>
+<div class="heat-cell h-high"><span class="heat-score">H</span>Security gaps</div>
+<div class="heat-cell h-low"><span class="heat-score">L</span>API versioning</div>
+<div class="heat-cell h-med"><span class="heat-score">M</span>Data ownership</div>
+</div>
+<div class="legend"><span><span class="legend-dot" style="background:#97C459;"></span>Low</span><span><span class="legend-dot" style="background:#EF9F27;"></span>Medium</span><span><span class="legend-dot" style="background:#E24B4A;"></span>High</span></div>
+</div></div>
+<div><div class="section-label">Team &amp; stakeholder alignment</div><div class="card"><ul class="align-list" id="align-list"></ul></div></div>
+</div>
+<div class="section-label">API uptime &amp; compliance trend</div>
+<div class="chart-legend"><span><span class="chart-legend-dot" style="background:#1D9E75;"></span>API Uptime %</span><span><span class="chart-legend-dot" style="background:#378ADD;"></span>Security Compliance %</span></div>
+<div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+<div class="fetch-status" id="fetch-status">connecting to integration layer…</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const W='http://localhost:5678/webhook/fa53d827-0a14-429c-81ba-e15c988fb9bf';
+const MAX=20;
+let prev={},uh=[],ch=[],lh=[],chart;
+function sc(s){return s==='On track'?'#639922':s==='At risk'?'#BA7517':'#E24B4A';}
+function bc(s){return s==='On track'?'badge-ok':s==='At risk'?'badge-warn':'badge-risk';}
+function dc(s){return s==='Aligned'?'dot-ok':s==='Partial'?'dot-warn':'dot-risk';}
+function dl(cur,old,unit,hi=true){
+  if(old===undefined)return '';
+  const d=(cur-old).toFixed(1);
+  if(Math.abs(d)<0.05)return '<span class="neutral">— stable</span>';
+  const up=d>0;const good=hi?up:!up;
+  return '<span class="'+(good?'up':'down')+'">'+(up?'▲':'▼')+' '+Math.abs(d)+unit+' vs last poll</span>';
+}
+function g(id){return document.getElementById(id);}
+function updateKPIs(d){
+  const k=d.kpis;
+  g('kpi-uptime').textContent=k.uptime+'%';
+  g('bar-uptime').style.width=k.uptime+'%';
+  g('bar-uptime').style.background=k.uptime>=99?'#639922':k.uptime>=98?'#BA7517':'#E24B4A';
+  g('delta-uptime').innerHTML=dl(k.uptime,prev.uptime,'%');
+  g('card-uptime').className='kpi-card'+(k.uptime<98?' alert':k.uptime<99?' warn':'');
+  g('kpi-latency').textContent=k.latency+'ms';
+  g('bar-latency').style.width=Math.min(100,(k.latency/350)*100)+'%';
+  g('bar-latency').style.background=k.latency<=180?'#639922':k.latency<=240?'#BA7517':'#E24B4A';
+  g('delta-latency').innerHTML=dl(k.latency,prev.latency,'ms',false);
+  g('card-latency').className='kpi-card'+(k.latency>240?' alert':k.latency>180?' warn':'');
+  g('kpi-compliance').textContent=k.compliance+'%';
+  g('bar-compliance').style.width=k.compliance+'%';
+  g('bar-compliance').style.background='#378ADD';
+  g('kpi-issues').textContent=k.openIssues;
+  g('bar-issues').style.width=Math.min(100,k.openIssues*8)+'%';
+  g('bar-issues').style.background=k.openIssues>=9?'#E24B4A':k.openIssues>=7?'#BA7517':'#639922';
+  g('delta-issues').innerHTML=dl(k.openIssues,prev.openIssues,'',false);
+  g('card-issues').className='kpi-card'+(k.openIssues>=9?' alert':k.openIssues>=7?' warn':'');
+  g('spike-banner').className='spike-banner'+(d.spike?' visible':'');
+}
+function updateVendors(v){
+  g('vendor-tbody').innerHTML=v.map(v=>`<tr>
+    <td style="font-weight:500;padding-left:16px;">${v.name}</td>
+    <td style="font-size:11px;color:#5f5e5a;">${v.platform}</td>
+    <td>${v.milestone}</td>
+    <td><div style="display:flex;align-items:center;gap:8px;"><div class="progress-wrap"><div class="progress-bar" style="width:${v.progress.toFixed(0)}%;background:${sc(v.status)};"></div></div><span style="font-size:11px;color:#5f5e5a;">${v.progress.toFixed(0)}%</span></div></td>
+    <td style="font-size:12px;color:#888780;">${v.due}</td>
+    <td style="padding-right:16px;"><span class="badge ${bc(v.status)}">${v.status}</span></td>
+  </tr>`).join('');
+}
+function updateAlignment(a){
+  g('align-list').innerHTML=a.map(a=>`<li class="align-item"><span class="dot ${dc(a.status)}"></span><span class="align-name">${a.name}</span><span class="align-status">${a.status} — ${a.note}</span></li>`).join('');
+}
+function updateChart(u,c){
+  const now=new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  uh.push(u);ch.push(c);lh.push(now);
+  if(uh.length>MAX){uh.shift();ch.shift();lh.shift();}
+  if(!chart){
+    chart=new Chart(g('trendChart'),{
+      type:'line',
+      data:{labels:lh,datasets:[
+        {data:uh,borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.08)',tension:0.4,pointRadius:3,pointBackgroundColor:'#1D9E75',fill:true},
+        {data:ch,borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.07)',tension:0.4,pointRadius:3,pointBackgroundColor:'#378ADD',fill:true}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:400},plugins:{legend:{display:false}},
+        scales:{
+          y:{min:75,max:100,ticks:{callback:v=>v+'%',font:{size:11},color:'#888780'},grid:{color:'rgba(136,135,128,0.12)'},border:{display:false}},
+          x:{ticks:{font:{size:10},color:'#888780',maxTicksLimit:8},grid:{display:false},border:{display:false}}
+        }}
+    });
+  } else {
+    chart.data.labels=[...lh];
+    chart.data.datasets[0].data=[...uh];
+    chart.data.datasets[1].data=[...ch];
+    chart.update('none');
+  }
+}
+async function fetchKPIs(){
+  try{
+    const res=await fetch(W);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    updateKPIs(d);
+    updateVendors(d.vendors);
+    updateAlignment(d.alignment);
+    updateChart(d.kpis.uptime,d.kpis.compliance);
+    prev={...d.kpis};
+    g('last-updated').textContent='Last update: '+new Date(d.timestamp).toLocaleTimeString('nl-NL');
+    g('fetch-status').className='fetch-status';
+    g('fetch-status').textContent='Integration layer: connected · '+W;
+  } catch(e){
+    g('fetch-status').className='fetch-status error';
+    g('fetch-status').textContent='Connection failed: '+e.message+' — retrying…';
+  }
+}
+fetchKPIs();
+setInterval(fetchKPIs,5000);
+</script>
+</body>
+</html>
